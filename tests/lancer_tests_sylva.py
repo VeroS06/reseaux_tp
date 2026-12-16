@@ -191,6 +191,28 @@ def tests_securite(spec, mdp):
               acces_ok(rc, out), out)
 
 
+def tests_montage_windows():
+    titre("Partage Windows monte sur cli-linux")
+    pt = "/mnt/direction_win_sylva"
+    rc, out = run(["findmnt", "-n", "-o", "FSTYPE,SOURCE", pt])
+    check("partage Windows monte en cifs sur " + pt, rc == 0 and "cifs" in out, out)
+    fstab = open("/etc/fstab").read()
+    check("montage permanent (ligne dans /etc/fstab)", pt in fstab and "cifs" in fstab)
+    check("aucun mot de passe dans /etc/fstab", "password=" not in fstab)
+    rc, out = run(["stat", "-c", "%a %U", "/etc/smb-credentials-pcwin"])
+    check("fichier d'identifiants protege (600, root)", out.strip() == "600 root", out)
+    check("port 445 ouvert sur pc-win (192.168.56.1)", port_ouvert("192.168.56.1", 445))
+    fichier = os.path.join(pt, f"test_sylva_{os.getpid()}.txt")
+    try:
+        with open(fichier, "w") as f:
+            f.write("ecriture depuis cli-linux\n")
+        ok = os.path.exists(fichier)
+        os.remove(fichier)
+    except OSError as e:
+        ok, _ = False, e
+    check("ecriture dans le partage Windows", ok)
+
+
 def main():
     defaut = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                           "..", "spec", "matrice-droits.yaml")
@@ -211,6 +233,7 @@ def main():
         tests_homes(spec, mdp, tmp.name)
         tests_invite(spec)
         tests_securite(spec, mdp)
+        tests_montage_windows()
     finally:
         os.unlink(tmp.name)
     ok = sum(resultats)
