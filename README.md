@@ -188,20 +188,27 @@ Le résultat des tests est conservé dans un rapport distinct afin de garder une
 
 ## 9. Organisation du dépôt
 
-À la racine du dépôt, les dossiers actuellement visibles sont :
+Le dépôt est organisé ainsi :
 
 ```text
-tp-synthese/
+reseaux_tp/
+├── README.md
+├── Rapport_TP_Synthese.pdf
 ├── config/
-│   ├── Kea/
 │   ├── dns/
+│   ├── kea/
 │   └── ssh/
 ├── scripts/
+│   ├── appliquer_matrice_sylva.py
 │   └── windows/
 │       ├── configurer_partage_direction_sylva.ps1
 │       └── retablir_etat_sylva.ps1
+├── spec/
+│   └── matrice-droits.yaml
 ├── tests/
 │   └── lancer_tests_sylva.py
+├── les-tp-de-vero.md
+├── les-tp-de-vero_media/
 └── .gitignore
 ```
 
