@@ -1,0 +1,25 @@
+# Matrice des droits SMARTTECH (glsi.lan)
+# rw = lecture et écriture, ro = lecture seule
+groupes:
+  - glsi
+  - direction
+
+utilisateurs:
+  bouki:           { groupes: [glsi] }
+  toto:            { groupes: [glsi] }
+  dg:              { groupes: [glsi, direction] }
+  stagiaire_sylva: { groupes: [glsi] }
+
+partages:
+  projets:
+    chemin: /srv/smarttech_sylva/projets
+    acces:
+      glsi: rw
+      direction: ro
+  direction:
+    chemin: /srv/smarttech_sylva/direction
+    acces:
+      direction: rw
+  homes:
+    type: personnel
+    racine: /srv/smarttech_sylva/homes
